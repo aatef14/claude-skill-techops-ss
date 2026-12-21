@@ -40,7 +40,8 @@ Each person signs in with their own account for that tenant.
    - Collapse the left menu: the `«` / `»` toggle near the top left, under Home. Only the `»` should stay visible.
    - Expand **Essentials** so Subscription, Subscription ID, Location, Deployments and Tags show.
    - Set **Group by Type**: click the "Group by none" / grouping dropdown at the right of the resources toolbar, choose **Type**. The grid then shows bold type headers (App Service, App Service plan, ...).
-   - Take a screenshot (scale 0.6 is fine just for this check) to confirm all three before starting.
+   - **Hide private endpoints and network interfaces.** Tech Ops doesn't need them. Click the **Type equals all** filter pill above the grid (or **Add filter** → Type), untick **Private endpoint** and **Network interface**, and apply. Note "Showing N of N" before and after, so you can report how many were hidden. If the RG has neither type, skip this.
+   - Take a screenshot (scale 0.6 is fine just for this check) to confirm all four before starting: menu collapsed, Essentials open, Group by Type, and the Type filter without those two types.
 4. **Capture.** Scroll the grid to the top: scroll up at (650, 540), 10 ticks. Then loop:
    - Take a **full-scale** screenshot.
    - Scroll down **2 ticks** at (650, 540), which moves about 4 rows and leaves an overlap, then wait 1 s.
@@ -58,7 +59,7 @@ Each person signs in with their own account for that tenant.
 Tell the user:
 - The folder path.
 - The file count for each resource group.
-- The resource count from "Showing N of N".
+- The resource count from "Showing N of N", and how many private endpoints and network interfaces were left out.
 - Anything that couldn't be captured, e.g. a resource group the account can't see, which needs Reader access or screenshots from the tenant's own team.
 
 Then call `mcp__ccd_turn__wrap_up`.
